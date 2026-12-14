@@ -934,6 +934,21 @@
     <string name="qs_panel_style_title">QS panel style</string>
     <string name="qs_panel_style_card">Card</string>
     <string name="qs_panel_style_classic">Classic</string>
+    <string name="qs_panel_style_coloros" translatable="false">ColorOS</string>
+    <string name="qs_panel_style_nothingos" translatable="false">NothingOS</string>
+    <string name="qs_panel_style_category">Panel style</string>
+    <string name="qs_coloros_media_art_fill_title">Fill media card with art</string>
+    <string name="qs_coloros_media_art_fill_summary">Show the album art over the whole media card instead of a thumbnail</string>
+    <string name="liquid_glass_title">Liquid Glass</string>
+    <string name="liquid_glass_summary">Turn frosted surfaces into glass that bends the light at its rim</string>
+    <string name="ax_glass_title">Lighter Quick Settings glass</string>
+    <string name="ax_glass_summary">Blur tiles with AxionBlur, which is lighter on mid-range devices</string>
+    <string name="shade_color_style_title">Shade style</string>
+    <string name="shade_color_style_summary">Choose how the notification shade and lock screen bouncer look</string>
+    <string name="shade_color_style_summary_coloros">Always Clear while the ColorOS QS panel style is selected</string>
+    <string name="shade_color_style_aosp">Stock Android colors</string>
+    <string name="shade_color_style_glass">Clear, frosted panel that lets your wallpaper show through</string>
+    <string name="shade_color_style_tinted">Panel tinted with your accent color, with or without blur</string>
     <string name="coloros_charging_animation_title">ColorOS charging animation</string>
     <string name="coloros_charging_animation_summary">Show the ColorOS charging ring when a charger is plugged in</string>
     <string name="quick_settings_layout_category_title">Layout</string>

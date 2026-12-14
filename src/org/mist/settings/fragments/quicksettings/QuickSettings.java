@@ -49,6 +49,19 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_AX_QS_PANEL_CUSTOMISATIONS = "ax_qs_panel_customisations";
     private static final int QS_STYLE_CUSTOM = 1;
 
+    private static final String KEY_QS_PANEL_STYLE_CATEGORY = "qs_panel_style_category";
+    private static final String KEY_QS_PANEL_STYLE = "qs_panel_style";
+    private static final String KEY_QS_TILE_SHAPE = "qs_tile_shape";
+    private static final String KEY_QS_TILE_ICON_SHAPE = "qs_tile_icon_shape";
+    private static final String KEY_QS_TILE_LABEL_HIDE = "qs_tile_label_hide";
+    private static final String KEY_QS_COLOROS_MEDIA_ART_FILL = "qs_coloros_media_art_fill";
+    private static final String KEY_LIQUID_GLASS = "penguin_liquid_glass";
+    private static final String KEY_AX_GLASS = "descartes_ax_glass";
+    private static final String KEY_SHADE_COLOR_STYLE = "shade_color_style";
+    private static final int QS_PANEL_STYLE_CARD = 0;
+    private static final int QS_PANEL_STYLE_CLASSIC = 1;
+    private static final int QS_PANEL_STYLE_COLOROS = 2;
+
     private static final String KEY_AX_QS_PANEL_MODE = "ax_qs_panel_mode";
     private static final String KEY_AX_QS_QUICK_PANEL_ON_LEFT = "ax_qs_quick_panel_on_left";
     private static final String KEY_AX_QS_BRIGHTNESS_SLIDER_STYLE = "ax_qs_brightness_vertical_slider_style";
@@ -69,6 +82,16 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private SecureSettingListPreference mQsBrightnessSliderStyle;
     private SecureSettingListPreference mQsVolumeSliderStyle;
     private Preference mQsResetLayout;
+
+    private PreferenceCategory mQsPanelStyleCategory;
+    private SystemSettingListPreference mQsPanelStyle;
+    private Preference mQsTileShape;
+    private Preference mQsTileIconShape;
+    private Preference mQsTileLabelHide;
+    private Preference mQsColorOSMediaArtFill;
+    private Preference mLiquidGlass;
+    private Preference mAxGlass;
+    private Preference mShadeColorStyle;
 
     private ListPreference mBrightnessSliderPosition;
     private ListPreference mShowBrightnessSlider;
@@ -94,6 +117,20 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         if (mQsStyle != null) {
             mQsStyle.setOnPreferenceChangeListener(this);
         }
+        mQsPanelStyleCategory = findPreference(KEY_QS_PANEL_STYLE_CATEGORY);
+        mQsPanelStyle = findPreference(KEY_QS_PANEL_STYLE);
+        if (mQsPanelStyle != null) {
+            mQsPanelStyle.setOnPreferenceChangeListener(this);
+        }
+        mQsTileShape = findPreference(KEY_QS_TILE_SHAPE);
+        mQsTileIconShape = findPreference(KEY_QS_TILE_ICON_SHAPE);
+        mQsTileLabelHide = findPreference(KEY_QS_TILE_LABEL_HIDE);
+        mQsColorOSMediaArtFill = findPreference(KEY_QS_COLOROS_MEDIA_ART_FILL);
+        mLiquidGlass = findPreference(KEY_LIQUID_GLASS);
+        mAxGlass = findPreference(KEY_AX_GLASS);
+        mShadeColorStyle = findPreference(KEY_SHADE_COLOR_STYLE);
+        updatePanelStylePrefs(getPanelStyle(context));
+
         updateCustomStyleVisibility(isCustomStyleSelected(context));
 
         mQsPanelMode = findPreference(KEY_AX_QS_PANEL_MODE);
@@ -169,6 +206,34 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         if (mQsPanelCustomisationsCategory != null) {
             mQsPanelCustomisationsCategory.setVisible(customStyle);
         }
+        // The panel styles replace the stock QS, so they only apply without the custom style.
+        if (mQsPanelStyleCategory != null) {
+            mQsPanelStyleCategory.setVisible(!customStyle);
+        }
+    }
+
+    private static int getPanelStyle(Context context) {
+        return Settings.System.getIntForUser(context.getContentResolver(),
+                KEY_QS_PANEL_STYLE, QS_PANEL_STYLE_CARD, UserHandle.USER_CURRENT);
+    }
+
+    private void updatePanelStylePrefs(int panelStyle) {
+        final boolean isCard = panelStyle == QS_PANEL_STYLE_CARD;
+        final boolean isClassic = panelStyle == QS_PANEL_STYLE_CLASSIC;
+        final boolean isColorOS = panelStyle == QS_PANEL_STYLE_COLOROS;
+
+        if (mQsTileShape != null) mQsTileShape.setVisible(isCard);
+        if (mQsTileIconShape != null) mQsTileIconShape.setVisible(isClassic);
+        if (mQsTileLabelHide != null) mQsTileLabelHide.setVisible(isClassic || isColorOS);
+        if (mQsColorOSMediaArtFill != null) mQsColorOSMediaArtFill.setVisible(isColorOS);
+        if (mLiquidGlass != null) mLiquidGlass.setVisible(isColorOS);
+        if (mAxGlass != null) mAxGlass.setVisible(isColorOS);
+        // The ColorOS panel draws its own glass, which only suits the clear shade.
+        if (mShadeColorStyle != null) {
+            mShadeColorStyle.setEnabled(!isColorOS);
+            mShadeColorStyle.setSummary(isColorOS ? R.string.shade_color_style_summary_coloros
+                    : R.string.shade_color_style_summary);
+        }
     }
 
     private void updateQuickPanelOnLeftState() {
@@ -184,6 +249,9 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mQsStyle) {
             updateCustomStyleVisibility(Integer.parseInt((String) newValue) == QS_STYLE_CUSTOM);
+            return true;
+        } else if (preference == mQsPanelStyle) {
+            updatePanelStylePrefs(Integer.parseInt((String) newValue));
             return true;
         } else if (preference == mShowBrightnessSlider) {
             int value = Integer.parseInt((String) newValue);
@@ -266,6 +334,8 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
             if (!isCustomStyleSelected(context)) {
                 keys.add(KEY_AX_QS_PANEL_CUSTOMISATIONS);
+            } else {
+                keys.add(KEY_QS_PANEL_STYLE);
             }
 
             return keys;

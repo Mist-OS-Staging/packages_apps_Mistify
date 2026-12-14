@@ -1355,11 +1355,27 @@
     <string-array name="qs_panel_style_entries" translatable="false">
         <item>@string/qs_panel_style_card</item>
         <item>@string/qs_panel_style_classic</item>
+        <item>@string/qs_panel_style_coloros</item>
+        <item>@string/qs_panel_style_nothingos</item>
     </string-array>
 
     <string-array name="qs_panel_style_values" translatable="false">
         <item>0</item>
         <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="shade_color_style_entries" translatable="false">
+        <item>@string/shade_color_style_aosp</item>
+        <item>@string/shade_color_style_glass</item>
+        <item>@string/shade_color_style_tinted</item>
+    </string-array>
+
+    <string-array name="shade_color_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
     </string-array>
 
     <string-array name="qs_tile_icon_shape_entries" translatable="false">

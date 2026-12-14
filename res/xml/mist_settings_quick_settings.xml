@@ -22,6 +22,79 @@
             android:defaultValue="0" />
     </PreferenceCategory>
 
+    <!-- Panel style of the stock QS: classic, ColorOS and NothingOS -->
+    <PreferenceCategory
+        android:key="qs_panel_style_category"
+        android:title="@string/qs_panel_style_category">
+
+        <org.mist.settings.preferences.SystemSettingListPreference
+            android:key="qs_panel_style"
+            android:title="@string/qs_panel_style_title"
+            android:summary="%s"
+            android:entries="@array/qs_panel_style_entries"
+            android:entryValues="@array/qs_panel_style_values"
+            android:defaultValue="0" />
+
+        <org.mist.settings.preferences.SystemSettingListPreference
+            android:key="qs_tile_shape"
+            android:title="@string/quick_settings_tile_shape_title"
+            android:summary="%s"
+            android:entries="@array/quick_settings_tile_shape_entries"
+            android:entryValues="@array/quick_settings_tile_shape_values"
+            android:defaultValue="0" />
+
+        <org.mist.settings.preferences.QSTileIconShapePreference
+            android:key="qs_tile_icon_shape"
+            android:title="@string/quick_settings_tile_shape_title" />
+
+        <org.mist.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_tile_label_hide"
+            android:title="@string/quick_settings_tile_label_hide_title"
+            android:summary="@string/quick_settings_tile_label_hide_summary"
+            android:defaultValue="false" />
+
+        <org.mist.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_coloros_media_art_fill"
+            android:title="@string/qs_coloros_media_art_fill_title"
+            android:summary="@string/qs_coloros_media_art_fill_summary"
+            android:defaultValue="false" />
+
+        <org.mist.settings.preferences.SecureSettingSwitchPreference
+            android:key="penguin_liquid_glass"
+            android:title="@string/liquid_glass_title"
+            android:summary="@string/liquid_glass_summary"
+            android:defaultValue="false" />
+
+        <org.mist.settings.preferences.SecureSettingSwitchPreference
+            android:key="descartes_ax_glass"
+            android:title="@string/ax_glass_title"
+            android:summary="@string/ax_glass_summary"
+            android:defaultValue="true" />
+
+        <org.mist.settings.preferences.SystemSettingListPreference
+            android:key="qs_tile_animation_style"
+            android:title="@string/qs_tile_animation_style_title"
+            android:summary="%s"
+            android:entries="@array/qs_tile_animation_style_entries"
+            android:entryValues="@array/qs_tile_animation_style_values"
+            android:defaultValue="0" />
+
+        <org.mist.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_tile_haptic"
+            android:title="@string/quick_settings_brightness_slider_haptic_title"
+            android:summary="@string/quick_settings_tile_haptic_summary"
+            android:defaultValue="true" />
+
+        <org.mist.settings.preferences.SecureSettingListPreference
+            android:key="shade_color_style"
+            android:title="@string/shade_color_style_title"
+            android:summary="@string/shade_color_style_summary"
+            android:dialogTitle="@string/shade_color_style_title"
+            android:entries="@array/shade_color_style_entries"
+            android:entryValues="@array/shade_color_style_values"
+            android:defaultValue="0" />
+    </PreferenceCategory>
+
      <!-- Panel Customisations -->
     <PreferenceCategory
         android:key="ax_qs_panel_customisations_category"
